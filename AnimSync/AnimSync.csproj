@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/14.0.1">
+	<PropertyGroup>
+		<Name>AnimSync</Name>
+		<Author>Sevii</Author>
+		<Version>1.2.3</Version>
+		<InternalName>AnimSync</InternalName>
+		<Description>Syncs Animations easily by standing ontop another with a compatible animations or use the command to restart every animation.</Description>
+		<Punchline>Syncs Animations</Punchline>
+		
+
+		<Platforms>x64</Platforms>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		
+		
+		<DalamudLibPath Condition="$([MSBuild]::IsOSPlatform('Windows'))">$(appdata)\XIVLauncher\addon\Hooks\dev\</DalamudLibPath>
+		<DalamudLibPath Condition="$([MSBuild]::IsOSPlatform('Linux'))">$(HOME)/.xlcore/dalamud/Hooks/dev/</DalamudLibPath>
+		<DalamudLibPath Condition="$([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/XIV on Mac/dalamud/Hooks/dev/</DalamudLibPath>
+		<DalamudLibPath Condition="$(DALAMUD_HOME) != ''">$(DALAMUD_HOME)/</DalamudLibPath>
+	</PropertyGroup>
+    <Target Name="MyCustomPack" AfterTargets="Build">
+        <!-- 1. 定义要复制的文件集合 -->
+        <ItemGroup>
+            <PluginOutputFiles Include="$(TargetDir)AnimSync\**\*.*" />
+        </ItemGroup>
+
+        <!-- 2. 执行复制，使用 DestinationFolder 配合递归标记 -->
+        <Copy
+            SourceFiles="@(PluginOutputFiles)"
+            DestinationFolder="..\..\DalamudPlugins\plugins\AnimSync\%(RecursiveDir)"
+            SkipUnchangedFiles="true"
+            ContinueOnError="true" />
+    </Target>
+</Project>
