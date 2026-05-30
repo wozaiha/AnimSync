@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project Sdk="Dalamud.NET.Sdk/14.0.1">
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
 	<PropertyGroup>
 		<Name>AnimSync</Name>
-		<Author>Sevii</Author>
-		<Version>1.2.3</Version>
+		<Author>Sevii, Wozaiha</Author>
+		<AssemblyVersion>1.2.15.0</AssemblyVersion>
 		<InternalName>AnimSync</InternalName>
 		<Description>Syncs Animations easily by standing ontop another with a compatible animations or use the command to restart every animation.</Description>
 		<Punchline>Syncs Animations</Punchline>
